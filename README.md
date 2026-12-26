@@ -4,6 +4,8 @@
 
 OCR pipeline core: pure-Python decoding of PNM and PNG to grayscale, median filtering, Otsu binarization, deskewing, line assembly, and an injected OCR engine port.
 
+No OCR engine is included: `FakeOcr` returns fixed words for tests, and a real engine such as Tesseract needs your own `OcrEngine` adapter.
+
 ## The Problem
 
 OCR quality depends more on preprocessing than on the engine: skewed, noisy or dark scans produce garbage, and pipelines glue ad hoc image steps to an engine call with no tests. Engines such as Tesseract are external binaries that make tests slow and platform-dependent. This library implements the preprocessing steps as tested pure functions on grayscale images and calls the engine through a small injected port.
